@@ -10,6 +10,9 @@
 </head>
 
 <body>
+<div class="mobile-header"><a class="mobile-brand" href="#home"><img src="images/favicon.png" alt=""><span>The Walking HelpDesk</span></a><button id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+<nav id="mobileMenu" class="mobile-menu"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#provider">Provider</a><a href="#contact">Contact</a><button id="viewModeButton" class="view-mode-button">View Full Site</button></nav>
+
     <!-- =========================================================
          SITE HEADER / NAVIGATION
          Uses anchor links because this is now one page.
@@ -300,6 +303,8 @@
 <!-- =========================================================
      SITE FOOTER
 ========================================================= -->
+
+<nav class="mobile-bottom-nav"><a href="#home"><b>⌂</b><small>Home</small></a><a href="#services"><b>⚙</b><small>Services</small></a><a href="#contact"><b>✉</b><small>Contact</small></a><a href="tel:6786437195"><b>☎</b><small>Call</small></a></nav>
 <footer>
     © 2026 The Walking HelpDesk LLC. Cloud Automation, AI Workflow, VoIP, and IT Consulting.
 </footer>
@@ -421,118 +426,7 @@ function closeThankYou() {
     }
 }
 </script>
- 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
 
-    /* =========================================================
-       ONE-PAGE NAVIGATION HIGHLIGHT
-    ========================================================= */
-
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-    const pageSections = Array.from(document.querySelectorAll('.combined-page-section[id]'));
-
-    function setActiveNav(sectionId) {
-        navLinks.forEach(function (link) {
-            const linkTarget = link.getAttribute('href');
-            link.classList.toggle('active', linkTarget === '#' + sectionId);
-        });
-    }
-
-    if (navLinks.length && pageSections.length) {
-        const observer = new IntersectionObserver(function (entries) {
-            const visibleSection = entries
-                .filter(function (entry) {
-                    return entry.isIntersecting;
-                })
-                .sort(function (a, b) {
-                    return b.intersectionRatio - a.intersectionRatio;
-                })[0];
-
-            if (visibleSection) {
-                setActiveNav(visibleSection.target.id);
-            }
-        }, {
-            threshold: [0.25, 0.4, 0.6],
-            rootMargin: '-20% 0px -55% 0px'
-        });
-
-        pageSections.forEach(function (section) {
-            observer.observe(section);
-        });
-
-        navLinks.forEach(function (link) {
-            link.addEventListener('click', function () {
-                const targetId = link.getAttribute('href').replace('#', '');
-                setActiveNav(targetId);
-            });
-        });
-    }
-
-
-    /* =========================================================
-       FORMSPREE CONTACT FORM
-    ========================================================= */
-
-    const contactForm = document.getElementById('contactForm');
-    const thankYouOverlay = document.getElementById('thankYouOverlay');
-    const submitBtn = document.getElementById('submitBtn');
-
-    if (contactForm && thankYouOverlay && submitBtn) {
-        contactForm.addEventListener('submit', async function (event) {
-            event.preventDefault();
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-
-            const formData = new FormData(contactForm);
-
-            try {
-                const response = await fetch(contactForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    contactForm.reset();
-
-                    // This is the only place the thank-you message appears.
-                    thankYouOverlay.classList.add('show');
-                } else {
-                    alert('Something went wrong. Please try again.');
-                }
-
-            } catch (error) {
-                alert('There was a connection problem. Please try again.');
-            }
-
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Message';
-        });
-    }
-
-});
-
-
-/* =========================================================
-   CLOSE THANK YOU OVERLAY
-========================================================= */
-
-function closeThankYou() {
-    const contactForm = document.getElementById('contactForm');
-    const thankYouOverlay = document.getElementById('thankYouOverlay');
-
-    if (thankYouOverlay) {
-        thankYouOverlay.classList.remove('show');
-    }
-
-    if (contactForm) {
-        contactForm.reset();
-    }
-}
-</script>
+<script>document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('mobileMenuToggle'),m=document.getElementById('mobileMenu'),v=document.getElementById('viewModeButton');if(localStorage.getItem('twhdViewMode')==='desktop')document.body.classList.add('force-desktop');const u=()=>v&&(v.textContent=document.body.classList.contains('force-desktop')?'View Mobile Site':'View Full Site');u();b&&b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.classList.remove('open')}));v&&v.addEventListener('click',()=>{const d=document.body.classList.toggle('force-desktop');localStorage.setItem('twhdViewMode',d?'desktop':'mobile');u();m.classList.remove('open');scrollTo({top:0,behavior:'smooth'})})});</script>
 </body>
 </html>
